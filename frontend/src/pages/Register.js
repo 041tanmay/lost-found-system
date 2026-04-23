@@ -17,7 +17,7 @@ function Register() {
 
   const register = async () => {
     try {
-      await axios.post("http://localhost:5000/api/register", form);
+      await axios.post("https://lost-found-system-tngi.onrender.com/api/register", form);
       alert("Registered");
       navigate("/login");
     } catch (err) {

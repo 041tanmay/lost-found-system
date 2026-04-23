@@ -20,7 +20,7 @@ function Dashboard() {
 
   // FETCH ITEMS
   const fetchItems = async () => {
-    const res = await axios.get("http://localhost:5000/api/items");
+    const res = await axios.get("https://lost-found-system-tngi.onrender.com/api/items");
     setItems(res.data);
   };
 
@@ -31,7 +31,7 @@ function Dashboard() {
   // ADD ITEM
   const addItem = async () => {
     await axios.post(
-      "http://localhost:5000/api/items",
+      "https://lost-found-system-tngi.onrender.com/api/items",
       form,
       { headers: { Authorization: token } }
     );
@@ -41,7 +41,7 @@ function Dashboard() {
   // DELETE ITEM
   const deleteItem = async (id) => {
     await axios.delete(
-      `http://localhost:5000/api/items/${id}`,
+      `https://lost-found-system-tngi.onrender.com/api/items/${id}`,
       { headers: { Authorization: token } }
     );
     fetchItems();
@@ -53,7 +53,7 @@ function Dashboard() {
     if (!newName) return;
 
     await axios.put(
-      `http://localhost:5000/api/items/${id}`,
+      `https://lost-found-system-tngi.onrender.com/api/items/${id}`,
       { itemName: newName },
       { headers: { Authorization: token } }
     );
@@ -64,7 +64,7 @@ function Dashboard() {
   // SEARCH
   const searchItems = async () => {
     const res = await axios.get(
-      `http://localhost:5000/api/items/search?name=${search}`
+      `https://lost-found-system-tngi.onrender.com/api/items/search?name=${search}`
     );
     setItems(res.data);
   };
